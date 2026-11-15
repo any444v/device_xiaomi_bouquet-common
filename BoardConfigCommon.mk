@@ -7,6 +7,9 @@ BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 BUILD_BROKEN_DUP_RULES := true
 COMMON_PATH := device/xiaomi/bouquet-common
 # Bootloader
+TARGET_KERNEL_CLANG_VERSION := r596125
+
+include device/lineage/sepolicy/libion/sepolicy.mk
 TARGET_BOOTLOADER_BOARD_NAME := sdm660
 TARGET_NO_BOOTLOADER := true
 # Platform
@@ -51,6 +54,8 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sdm660
 TARGET_KERNEL_VERSION := 4.19
 TARGET_KERNEL_CONFIG := vendor/xiaomi/sdm660_defconfig
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_BOOT_HEADER_VERSION := 2
 # QCOM hardware
 BOARD_USES_QCOM_HARDWARE := true
 # ANT+
