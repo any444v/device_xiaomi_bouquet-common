@@ -72,12 +72,12 @@ function blob_fixup() {
             sed -i "s|/system/etc/firmware|/vendor/firmware\x0\x0\x0\x0|g" "${2}"
             ;;
         vendor/lib64/libwvhidl.so)
+            [ -n "${2}" ] || return 0
             "${PATCHELF}" --replace-needed libprotobuf-cpp-lite-3.9.1.so libprotobuf-cpp-full-3.9.1.so "${2}"
+            if ! "${PATCHELF}" --print-needed "${2}" | grep -Fxq libcrypto_shim.so; then
+                "${PATCHELF}" --add-needed libcrypto_shim.so "${2}"
+            fi
             ;;
-        vendor/lib64/libwvhidl.so)
-            [ "$2" = "" ] && return 0
-            grep -q libcrypto_shim.so "${2}" || "${PATCHELF}" --add-needed "libcrypto_shim.so" "${2}"
-            ;;    
     esac
 }
 
