@@ -81,6 +81,8 @@ ro.config.vc_call_vol_steps=7
 vendor.audio.adm.buffering.ms=6
 
 # Bluetooth
+persist.bluetooth.bluetooth_audio_hal.disabled=false
+persist.bluetooth.a2dp_offload.disabled=false
 bluetooth.device.class_of_device=90,2,12
 bluetooth.hardware.power.operating_voltage_mv=3300
 bluetooth.profile.asha.central.enabled?=true
@@ -114,6 +116,7 @@ dalvik.vm.image-dex2oat-cpu-set=4,5,6,7
 dalvik.vm.image-dex2oat-threads=4
 
 # Display
+debug.sdm.support_writeback=0
 debug.sf.early_app_phase_offset_ns=1500000
 debug.sf.early_gl_app_phase_offset_ns=15000000
 debug.sf.early_gl_phase_offset_ns=3000000

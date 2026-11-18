@@ -481,6 +481,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
 
+# Tethering
+PRODUCT_PACKAGES += TetheringConfigOverlay
+
 # Wi-Fi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \

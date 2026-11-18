@@ -1,27 +1,37 @@
 {
   "Attributes": [
     {
-      "Name": "STuneBoost",
-      "Controller": "schedtune",
-      "File": "schedtune.boost"
+      "Name": "UClampMin",
+      "Controller": "cpu",
+      "File": "cpu.uclamp.min"
     },
     {
-      "Name": "STunePreferIdle",
-      "Controller": "schedtune",
-      "File": "schedtune.prefer_idle"
+      "Name": "UClampMax",
+      "Controller": "cpu",
+      "File": "cpu.uclamp.max"
+    },
+    {
+      "Name": "UClampLatencySensitive",
+      "Controller": "cpu",
+      "File": "cpu.uclamp.latency_sensitive"
     }
   ],
-
   "Profiles": [
     {
       "Name": "HighEnergySaving",
       "Actions": [
         {
           "Name": "JoinCgroup",
-          "Params":
-          {
-            "Controller": "schedtune",
+          "Params": {
+            "Controller": "cpu",
             "Path": "background"
+          }
+        },
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampMax",
+            "Value": "40"
           }
         }
       ]
@@ -31,10 +41,9 @@
       "Actions": [
         {
           "Name": "JoinCgroup",
-          "Params":
-          {
-            "Controller": "schedtune",
-            "Path": ""
+          "Params": {
+            "Controller": "cpu",
+            "Path": "system"
           }
         }
       ]
@@ -44,10 +53,9 @@
       "Actions": [
         {
           "Name": "JoinCgroup",
-          "Params":
-          {
-            "Controller": "schedtune",
-            "Path": "background"
+          "Params": {
+            "Controller": "cpu",
+            "Path": "system-background"
           }
         }
       ]
@@ -57,10 +65,28 @@
       "Actions": [
         {
           "Name": "JoinCgroup",
-          "Params":
-          {
-            "Controller": "schedtune",
+          "Params": {
+            "Controller": "cpu",
             "Path": "foreground"
+          }
+        },
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampMin",
+            "Value": "0"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HighPerformanceWI",
+      "Actions": [
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "cpu",
+            "Path": "foreground_window"
           }
         }
       ]
@@ -70,10 +96,23 @@
       "Actions": [
         {
           "Name": "JoinCgroup",
-          "Params":
-          {
-            "Controller": "schedtune",
+          "Params": {
+            "Controller": "cpu",
             "Path": "top-app"
+          }
+        },
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampMin",
+            "Value": "5"
+          }
+        },
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampLatencySensitive",
+            "Value": "1"
           }
         }
       ]
@@ -83,9 +122,8 @@
       "Actions": [
         {
           "Name": "JoinCgroup",
-          "Params":
-          {
-            "Controller": "schedtune",
+          "Params": {
+            "Controller": "cpu",
             "Path": "rt"
           }
         }
@@ -96,10 +134,23 @@
       "Actions": [
         {
           "Name": "JoinCgroup",
-          "Params":
-          {
-            "Controller": "schedtune",
+          "Params": {
+            "Controller": "cpu",
             "Path": "camera-daemon"
+          }
+        },
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampMin",
+            "Value": "20"
+          }
+        },
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampLatencySensitive",
+            "Value": "1"
           }
         }
       ]
@@ -109,10 +160,23 @@
       "Actions": [
         {
           "Name": "JoinCgroup",
-          "Params":
-          {
-            "Controller": "schedtune",
+          "Params": {
+            "Controller": "cpu",
             "Path": "nnapi-hal"
+          }
+        },
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampMin",
+            "Value": "20"
+          }
+        },
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampLatencySensitive",
+            "Value": "1"
           }
         }
       ]
@@ -122,10 +186,9 @@
       "Actions": [
         {
           "Name": "JoinCgroup",
-          "Params":
-          {
-            "Controller": "schedtune",
-            "Path": "background"
+          "Params": {
+            "Controller": "cpu",
+            "Path": "dex2oat"
           }
         }
       ]
@@ -135,9 +198,8 @@
       "Actions": [
         {
           "Name": "SetAttribute",
-          "Params":
-          {
-            "Name": "STunePreferIdle",
+          "Params": {
+            "Name": "UClampLatencySensitive",
             "Value": "1"
           }
         }
@@ -148,9 +210,8 @@
       "Actions": [
         {
           "Name": "SetAttribute",
-          "Params":
-          {
-            "Name": "STunePreferIdle",
+          "Params": {
+            "Name": "UClampLatencySensitive",
             "Value": "0"
           }
         }

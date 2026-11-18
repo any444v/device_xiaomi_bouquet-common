@@ -83,15 +83,17 @@ on init
     write /dev/cpuctl/system-background/cpu.uclamp.min 100
     write /dev/cpuctl/top-app/cpu.uclamp.min 100
 
+# Runtime values specified by the vendor task profiles must agree with init.
+# Other group limits and the boot-time boost retain the existing Pix policy.
 on property:sys.boot_completed=1
     # background
-    write /dev/cpuctl/background/cpu.uclamp.max 70
+    write /dev/cpuctl/background/cpu.uclamp.max 40
     write /dev/cpuctl/background/cpu.uclamp.min 0
     write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 0
 
     # camera-daemon
     write /dev/cpuctl/camera-daemon/cpu.uclamp.max max
-    write /dev/cpuctl/camera-daemon/cpu.uclamp.min 0
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.min 20
     write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
 
     # dex2oat
@@ -111,7 +113,7 @@ on property:sys.boot_completed=1
 
     # nnapi-hal
     write /dev/cpuctl/nnapi-hal/cpu.uclamp.max max
-    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 0
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 20
     write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
 
     # rt
@@ -131,5 +133,5 @@ on property:sys.boot_completed=1
 
     # top-app
     write /dev/cpuctl/top-app/cpu.uclamp.max max
-    write /dev/cpuctl/top-app/cpu.uclamp.min 0
+    write /dev/cpuctl/top-app/cpu.uclamp.min 5
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1

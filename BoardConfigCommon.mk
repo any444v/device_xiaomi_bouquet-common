@@ -54,7 +54,7 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sdm660
 TARGET_KERNEL_VERSION := 4.19
-TARGET_KERNEL_CONFIG := vendor/xiaomi/sdm660_defconfig
+TARGET_KERNEL_CONFIG := vendor/xiaomi/sdm660-perf_defconfig
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_BOOT_HEADER_VERSION := 2
 # QCOM hardware
@@ -116,7 +116,7 @@ BOARD_SUPER_PARTITION_VENDOR_DEVICE_SIZE := 2147483648
 BOARD_SUPER_PARTITION_CUST_DEVICE_SIZE := 872415232
 TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs
 # Reserve partition space
-include vendor/lineage/config/BoardConfigReservedSize.mk
+#include vendor/lineage/config/BoardConfigReservedSize.mk
 # Power
 TARGET_USES_INTERACTION_BOOST := true
 # Properties
