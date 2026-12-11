@@ -7,7 +7,11 @@ BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 BUILD_BROKEN_DUP_RULES := true
 COMMON_PATH := device/xiaomi/bouquet-common
 # Bootloader
-TARGET_KERNEL_CLANG_VERSION := r596125
+TARGET_KERNEL_CLANG_VERSION := r639965
+# r639965 is not in the LineageOS 24.0 clang prebuilts: it comes from a
+# second checkout (main-kernel-2027) set up by the tulip local manifest.
+# Recursive '=': BUILD_TOP is only defined later, in BoardConfigKernel.mk.
+TARGET_KERNEL_CLANG_PATH = $(BUILD_TOP)/prebuilts/clang-kernel/host/linux-x86/clang-$(TARGET_KERNEL_CLANG_VERSION)
 
 include device/lineage/sepolicy/libion/sepolicy.mk
 TARGET_BOOTLOADER_BOARD_NAME := sdm660
