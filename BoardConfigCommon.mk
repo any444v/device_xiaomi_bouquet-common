@@ -55,6 +55,10 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sdm660
 TARGET_KERNEL_VERSION := 4.19
 TARGET_KERNEL_CONFIG := vendor/xiaomi/sdm660-perf_defconfig
+# Build kernel host tools against the host libc: scripts/dtc enables YAML
+# support when /usr/include/yaml.h exists, which the prebuilt glibc 2.17
+# sysroot does not ship, so the build fails on hosts with libyaml headers.
+TARGET_KERNEL_LIBC_SYSROOT_USE := host
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_BOOT_HEADER_VERSION := 2
 # QCOM hardware
